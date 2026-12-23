@@ -70,3 +70,23 @@ Kamuya açık paket yalnızca sentetik veri içerir. .gitignore kişisel DB, PDF
 - [PyInstaller](https://pyinstaller.org/en/stable/usage.html)
 - [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/)
 - [Playwright video kaydı](https://playwright.dev/python/docs/videos)
+
+## Final Evaluation - 23.12.2026
+
+| Test | Result |
+|---|---|
+| Offline + Mock Evaluation | 32/32 (100%) |
+| Live Gemini Evaluation | 8/20 (40%) |
+| Successful Gemini Responses | 8/9 (88.9%) |
+
+Live evaluation was affected by API rate limits
+(HTTP 429) and timeout errors.
+
+The agent supports local fallback when the
+Gemini API is unavailable.
+
+Improvements:
+- Fixed SQLite connection cleanup on Windows.
+- Increased Gemini timeout from 20 to 45 seconds.
+- Improved HTTP error reporting.
+- Completed automated demo video.
