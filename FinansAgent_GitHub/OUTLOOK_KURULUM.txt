@@ -1,0 +1,17 @@
+FINANSAGENT V5 — KLASIK OUTLOOK
+1. Outlook (classic) uygulamasini acin ve kisisel hesabinizin esitlemesinin bitmesini bekleyin.
+2. ZIP'i ayri klasore cikartin. EXE_OLUSTUR.bat dosyasini calistirin.
+3. dist\FinansAgent\FinansAgent.exe acilinca Outlook bagla / guncelle dugmesine basin.
+4. Outlook'ta acik e-posta adresini girin. Sifre veya Client ID gerekmez.
+5. Erişimi onaylayin; ister her acilista otomatik taramayi secin.
+6. Agent son 180 gunun Gelen ve Gonderilen klasorlerini ve alt klasorlerini tarar.
+   Konusunda Wings bulunan veya adi Wings iceren PDF eklerini gecici klasore alir.
+   PDF hesap kesim tarihi ve toplami dogrulanir, mevcut donemler tekrar eklenmez.
+   Ek yoksa linke tiklamaz. Mail gondermez, silmez, tasimaz veya okundu isaretlemez.
+7. Ekstre ayini secerek analiz edin. Gerekirse PDF / CSV ekle ile manuel yukleyin.
+8. Eski veritabani LOCALAPPDATA\FinansAgent\finans.sqlite3 korunur.
+   Bu dagitimda kisisel veri CSV'si yoktur; yeni bilgisayarda Outlook ile yuklenir.
+Not: Yeni Outlook COM desteklemez. Klasik Outlook, Windows PowerShell 5.1 gerekir.
+Program kapaliyken tarama yapilmaz. Taramada 100 PDF, 100 klasor, klasor basina
+10000 oge siniri var. Outlook yerel esitlemesi eksikse eski ekstreler bulunmayabilir.
+Windows uzerindeki gercek Outlook baglantisi kullanici bilgisayarinda test edilmelidir.

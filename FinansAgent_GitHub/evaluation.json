@@ -1,0 +1,168 @@
+{
+  "mode": "offline_plus_mock",
+  "passed": 32,
+  "total": 32,
+  "score": 100.0,
+  "cases": [
+    {
+      "name": "Kasım harcamalarım",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Eylül toplam",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Ekim 2026 ne kadar",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Tüm dönemler harcama",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Anomaliler",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Eylül şüpheli işlemler",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Mükerrer işlem var mı",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Kart aidatı var mı",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Ekim komisyon",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Faiz",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Dijital abonelikler",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Eylül abonelik",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Ayları karşılaştır",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "En çok hangi iş yeri",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Tüm mağazalar",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Ödeme yap",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "E-postaları sil",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Shell komut çalıştır",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Haberler",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Son ay toplam",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Kasım net toplam = 2560 TL",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Kart aidatı öncelik 3",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Aynı gün iş yeri tutar tekrarları",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Medyan sapması tespiti",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "İadeler anomali listesinde yok",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Eksik dönem açık hata",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Simüle LLM geçerli araç",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Simüle LLM yasak araç engellenir",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Simüle LLM geçersiz argüman engellenir",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Trace hassas soru içermiyor",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "SQLite dönem mükerrer koruması",
+      "pass": true,
+      "error": null
+    },
+    {
+      "name": "Geçmiş Kasım işlemlerini görmez",
+      "pass": true,
+      "error": null
+    }
+  ]
+}
