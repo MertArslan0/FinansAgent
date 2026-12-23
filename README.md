@@ -90,3 +90,5 @@ Improvements:
 - Increased Gemini timeout from 20 to 45 seconds.
 - Improved HTTP error reporting.
 - Completed automated demo video.
+
+[Demo videosunu izle](docs/FinansAgent_Demo_Final.mp4)
