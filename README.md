@@ -18,7 +18,7 @@ Outlook bağla / güncelle ile e-posta adresini tanımlayın. Son 180 gün Gelen
 Google AI Studio'da kendi API anahtarınızı oluşturun. `.env.example` dosyasını `.env` olarak kopyalayın, GEMINI_API_KEY değerini yalnızca yerel dosyaya yazın. Model kodu GEMINI_MODEL ile değiştirilebilir (varsayılan gemini-helium; hesabınıza açık bir function-calling destekli model kullanın). Ücret/kota sağlayıcınıza bağlıdır.
 Masaüstü EXE kullanıyorsanız .env dosyasını EXE yanına koyun; tarayıcı demosunda proje klasörüne. UI'daki Gemini onay kutusunu açın. API anahtarı olmadan uygulama yerel modda çalışır.
 Modelin işi **tek bir salt okunur araç seçmek**. Yalnızca kullanıcı sorusu, seçili ay ve mevcut dönem adları gönderilir; ekstre satırları, e-posta, banka bilgileri, araç çıktıları gönderilmez. Kullanıcı sorusuna hassas veri yazmamalıdır. Fonksiyon çağrısı şeması doğrulanır, izinli olmayan araçlar engellenir. Model hatasında yerel karar motoruna düşer; trace modu açıkça gösterilir. Modelden finansal hesap üretmesi istenmez.
-Canlı API testi bu geliştirme ortamında anahtar olmadığı için çalıştırılmadı.
+Canlı Gemini API testi Windows ortamında gerçekleştirildi. Sonuçlar Final Evaluation bölümünde belirtilmiştir.
 
 ## Mimari
 ```
@@ -58,7 +58,7 @@ python evaluate.py --live
 20 sorunun doğru tool/period seçimini ve gemini modunu ölçer; fallback başarı sayılmaz. API olmayan ortamda sonuç uydurulmaz; evaluation_live.json yerel kalır.
 
 ## AI tarafından oluşturulan gerçek arayüz demosu
-`DEMO_VIDEO_OLUSTUR.bat` veya Python + Playwright kuruluysa `python record_demo.py`, örnek veriyle gerçek tarayıcı ekranında otomatik gezinir, Türkçe altyazılar ve geçişler ekler. video demo_video/ altında WebM olarak kaydedilir; FFmpeg PATH'teyse MP4 de oluşur. İsteğe bağlı orijinal müzik dosyasıyla `python record_demo.py --music parca.wav`. Geliştirme ortamında tarayıcı çalıştırılabilir dosyası eksik olduğu için kayıt scripti render edilemedi; bu adım Windows'ta doğrulanmalıdır. Bu nedenle bitmiş müzikli video teslimi henüz tamamlanmış sayılmaz.
+`DEMO_VIDEO_OLUSTUR.bat` veya Python + Playwright kuruluysa `python record_demo.py`, örnek veriyle gerçek tarayıcı ekranında otomatik gezinir, Türkçe altyazılar ve geçişler ekler. video demo_video/ altında WebM olarak kaydedilir; FFmpeg PATH'teyse MP4 de oluşur. İsteğe bağlı orijinal müzik dosyasıyla `python record_demo.py --music parca.wav`. Windows ortamında demo kaydı başarıyla tamamlandı. Yapay zekâ tarafından üretilen fon müziği eklenerek 52 saniyelik MP4 video hazırlandı.
 
 ## Güvenlik ve kapsam
 Kamuya açık paket yalnızca sentetik veri içerir. .gitignore kişisel DB, PDF, CSV, API anahtarları, log ve Outlook ayarlarını dışlar. Outlook mail silmez/göndermez; banka linki açmaz; ödeme yapmaz. Anomali kuralları kesin hata/dolandırıcılık kararı vermez. En az 3 geçmiş iş yeri işlemi, en az 2 kat medyan ve 500 TL fark yüksek harcama işaretlemesi için başlangıç kriterleridir. Belirsiz iş yerleri ve dijital/HGS harcamaları düşük öncelikli inceleme önerisidir.
@@ -77,7 +77,7 @@ Kamuya açık paket yalnızca sentetik veri içerir. .gitignore kişisel DB, PDF
 |---|---|
 | Offline + Mock Evaluation | 32/32 (100%) |
 | Live Gemini Evaluation | 8/20 (40%) |
-| Successful Gemini Responses | 8/9 (88.9%) |
+| Correct Routing Among Gemini Responses | 8/9 (88.9%) |
 
 Live evaluation was affected by API rate limits
 (HTTP 429) and timeout errors.
