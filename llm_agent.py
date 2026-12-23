@@ -47,7 +47,7 @@ def model_route(query,period,months):
     payload={'systemInstruction':{'parts':[{'text':SYSTEM}]},'contents':[{'role':'user','parts':[{'text':json.dumps({'question':query,'selected_period':period,'available_periods':months},ensure_ascii=False)}]}],
        'tools':[{'functionDeclarations':declarations}],'toolConfig':{'functionCallingConfig':{'mode':'ANY','allowedFunctionNames':list(TOOLS)}},'generationConfig':{'temperature':0}}
     req=urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json','x-goog-api-key':key})
-    with urllib.request.urlopen(req,timeout=20) as r: result=json.loads(r.read(1_000_000))
+    with urllib.request.urlopen(req,timeout=45) as r: result=json.loads(r.read(1_000_000))
     calls=[p['functionCall'] for p in result['candidates'][0]['content']['parts'] if 'functionCall' in p]
     if len(calls)!=1:raise ValueError('EXPECTED_ONE_CALL')
     return calls[0]['name'],calls[0].get('args',{})
@@ -73,7 +73,7 @@ def run(query,rows,period,cloud=False,router=None):
         p,answer=call_tool(name,args,rows,period,months)
     except Exception as exc:
         # Only exception type in trace, never raw messages, query, key or financial data.
-        reason=type(exc).__name__;mode='fallback'
+        reason=(type(exc).__name__+str(exc.code) if isinstance(exc,urllib.error.HTTPError) else type(exc).__name__);mode='fallback'
         name,args=offline_route(query,period,months)
         p,answer=call_tool(name,args,rows,period,months)
     trace={'mode':mode,'tool':name,'period':p,'duration_ms':round((time.perf_counter()-start)*1000,2),'status':'fallback' if reason else 'ok','reason':reason}

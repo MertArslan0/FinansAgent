@@ -56,7 +56,7 @@ def main():
         check('Trace hassas soru içermiyor',lambda:'özel-soru' not in json.dumps(run('özel-soru',ROWS,P)['trace']))
         def dbtest():
             with tempfile.TemporaryDirectory() as d:
-                db=Data(Path(d)/'eval.sqlite3');db.add(ROWS);n=len(db.rows());db.add(ROWS);return n==len(db.rows())==len(ROWS)
+                db=Data(Path(d)/'eval.sqlite3');db.add(ROWS);n=len(db.rows());db.add(ROWS);result=n==len(db.rows())==len(ROWS);db.db.close();return result
         check('SQLite dönem mükerrer koruması',dbtest)
         check('Geçmiş Kasım işlemlerini görmez',lambda:not any('Geçmişe göre yüksek' in f['reason'] for f in review(ROWS,'2026-09')))
     passed=sum(x['pass'] for x in results)
