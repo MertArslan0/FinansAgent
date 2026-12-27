@@ -12,7 +12,7 @@ Tarayıcıda http://127.0.0.1:8765 açılır. Demo tamamıyla sentetik veridir; 
 Windows'ta Outlook **Classic** açık ve senkronize olmalı; yeni Outlook COM desteklemez.
 `EXE_OLUSTUR.bat` PyMuPDF ve PyInstaller yükler, `dist/FinansAgent/FinansAgent.exe` oluşturur.
 Outlook bağla / güncelle ile e-posta adresini tanımlayın. Son 180 gün Gelen ve Gönderilen klasörleri/alt klasörlerde Wings konulu veya Wings adlı PDF eklerini okur. PDF hesabın kesim tarihi ve toplamı doğrulanır. Aynı dönem tekrar eklenmez. Program kapalıyken tarama yapılmaz.
-Önceki V3/V4 veritabanı ve ayarlar korunur (%LOCALAPPDATA%/FinansAgent). Gerçek verileri GitHub'a taşımayın. Çalışan V3/V4 Outlook entegrasyonu kullanıcı tarafından doğrulandı; V5'in Windows EXE ve COM regresyon testi kullanıcı bilgisayarında yapılmalıdır.
+Önceki V3/V4 veritabanı ve ayarlar korunur (%LOCALAPPDATA%/FinansAgent). Gerçek verileri GitHub'a taşımayın. Çalışan V3/V4 Outlook entegrasyonu kullanıcı tarafından doğrulandı; V5 Windows EXE başarıyla oluşturuldu ve uygulamanın çalıştığı kullanıcı tarafından doğrulandı.
 
 ## İsteğe bağlı gerçek LLM
 Google AI Studio'da kendi API anahtarınızı oluşturun. `.env.example` dosyasını `.env` olarak kopyalayın, GEMINI_API_KEY değerini yalnızca yerel dosyaya yazın. Model kodu GEMINI_MODEL ile değiştirilebilir (varsayılan gemini-helium; hesabınıza açık bir function-calling destekli model kullanın). Ücret/kota sağlayıcınıza bağlıdır.
@@ -92,3 +92,23 @@ Improvements:
 - Completed automated demo video.
 
 [Demo videosunu izle](docs/FinansAgent_Demo_Final.mp4)
+
+
+## Final Live Evaluation - 27.12.2026
+
+- Offline + Mock: 32/32 (100%).
+- Live Gemini: 11/20 (55%).
+- Correct routing among Gemini responses: 11/12 (91.67%).
+- Fallback activated in 8/8 service failures.
+
+Free-tier API limits, HTTP 429 in earlier tests, HTTP 503 and timeouts affected live evaluation. Local fallback ensures continued operation without cloud access.
+
+## Teknoloji Secimlerinin Gerekceleri
+
+- Python: simplicity and cross-platform development.
+- Gemini: free-tier access and native function calling.
+- SQLite: lightweight local persistence and privacy.
+- PyMuPDF: PDF transaction extraction.
+- Outlook COM: local email integration.
+- Playwright: automated demonstration recording.
+- PyInstaller: Windows executable distribution.
