@@ -65,3 +65,12 @@ Remaining:
 
 \- Final assignment requirements review.
 
+
+
+## 27.12.2026 - Final validation
+
+- Repeated live Gemini evaluation: 11/20 (55%).
+- Correct routing among Gemini responses: 11/12 (91.67%).
+- Fallback activated in all 8 service failures.
+- Updated README with final results and technology choices.
+- Project ready for submission.
